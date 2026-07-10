@@ -327,7 +327,7 @@ _log.warning(f"Failed with {exc}")  # Wastes cycles if level is filtered
 ```python
 # ✅ Module-level constants with explanation
 _MAX_OUT = 4_000  # Maximum characters kept from any tool output
-_CONTINUE_STATUSES = {"continue", "needs_more_data"}
+_CONTINUE_STATUSES = {"continue"}
 
 _MODELS_TTL = 300.0  # 5 minutes cache for model catalog
 ```

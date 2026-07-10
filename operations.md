@@ -148,6 +148,25 @@ All configuration is via environment variables or `.env` file. See `.env.example
 | `TOOL_APPROVAL_REQUIRED` | `true` | Require approval for sensitive tools |
 | `APPROVAL_REQUIRED_TOOLS` | `run_ssh_command,run_local_command,run_kubectl,run_db_explain` | Which tools need approval |
 
+`run_local_command` does not invoke a shell. It accepts only a fixed allowlist
+of read-only diagnostic executables. SSH host keys must already exist in the
+service user's `known_hosts`; unknown hosts are rejected.
+
+#### Optional — Web security
+
+| Variable | Default | Description |
+|---|---|---|
+| `WEB_HOST` | `127.0.0.1` | Listen address; keep loopback unless protected by a reverse proxy |
+| `WEB_PORT` | `8000` | Listen port |
+| `WEB_USERNAME` | `""` | HTTP Basic username; configure together with `WEB_PASSWORD` |
+| `WEB_PASSWORD` | `""` | HTTP Basic password; configure together with `WEB_USERNAME` |
+| `MAX_UPLOAD_BYTES` | `10485760` | Maximum bytes accepted per uploaded file |
+| `ALLOWED_PROJECT_ROOTS` | current directory | Comma-separated roots readable by the web project-context collector |
+
+The bundled Compose file publishes port 8000 on `127.0.0.1` only. Configure
+authentication and TLS at the application or reverse-proxy layer before
+making it reachable from another host.
+
 #### Optional — Observability Endpoints
 
 | Variable | Default | Description |

@@ -9,7 +9,7 @@
 | `POST` | `/api/auth/copilot` |
 | `GET` | `/api/auth/status` |
 | `GET` | `/api/models` |
-| `GET` | `/api/models/refresh` |
+| `POST` | `/api/models/refresh` |
 | `GET` | `/api/prompts` |
 | `GET` | `/api/runs` |
 | `POST` | `/api/runs` |

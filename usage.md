@@ -575,13 +575,27 @@ diagnostic_agent → run_ssh_command("prod-01", "df -h /var/log")
 
 ## Interpreting Results
 
+### Reproducible diagnosis benchmark
+
+Persisted runs can be evaluated against known root causes without invoking an
+LLM. Define a JSON array of cases containing `id`, `ground_truth`, and either
+an inline `run` record or a `run_file` path, then run:
+
+```text
+agents-discuss-benchmark --cases benchmark-cases.json --output benchmark-report.json
+```
+
+The report includes top-1 accuracy, top-3 recall, lexical cause similarity,
+Brier calibration score, tool efficiency, tokens, cost, rounds, and duration.
+Keep representative cases under version control to detect reasoning regressions.
+
 ### Moderator Decision States
 
 | Status | Meaning | Next Action |
 |---|---|---|
 | `continue` | More investigation needed | Next round starts |
 | `final_diagnosis` | Root cause identified | Fix recommended |
-| `needs_more_data` | Ambiguous, requires evidence | Resume with new data |
+| `needs_more_data` | Ambiguous, requires evidence; current run closes | Resume with new data |
 | `propose_fix` | Clear minimal fix available | Apply fix and validate |
 | `structured_uncertainty` | Cannot determine with available info | Document uncertainty |
 

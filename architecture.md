@@ -270,8 +270,8 @@ class DebateState(TypedDict):
 
 | From Node | Condition | To Node |
 |---|---|---|
-| `moderator_agent` | `status not in {continue, needs_more_data}` or `round > max_rounds` | `finalize` |
-| `moderator_agent` | `status in {continue, needs_more_data}` | `summarize_history` |
+| `moderator_agent` | `status != continue`, confirmed early-out, or `round > max_rounds` | `finalize` |
+| `moderator_agent` | `status == continue` | `summarize_history` |
 | `summarize_history` | `pause_between_rounds == True` | `user_input_gate` |
 | `summarize_history` | otherwise | `diagnostic_agent` |
 | `user_input_gate` | always | `diagnostic_agent` |
