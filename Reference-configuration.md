@@ -38,6 +38,7 @@ Set via environment variables or a `.env` file (see `.env.example`).
 | `SSH_CONNECT_TIMEOUT` | int | `15` |
 | `SSH_DEFAULT_USER` | str | `''` |
 | `SSH_KEY_PATH` | str | `''` |
+| `SSH_PASSWORD` | str | `''` |
 | `SUMMARY_MODEL` | str | `''` |
 | `TOOLS_ENABLED` | bool | `True` |
 | `TOOL_APPROVAL_REQUIRED` | bool | `True` |
